@@ -13,35 +13,49 @@
     .box { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
     a { color: #38bdf8; text-decoration: none; }
     a:hover { text-decoration: underline; }
+    .email-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+    .email-mask { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #1e293b; border: 1px solid #334155; padding: 6px 12px; border-radius: 8px; color: #f8fafc; font-size: 0.95rem; }
+    .eye-btn { display: inline-flex; align-items: center; gap: 6px; background: #dc2626; color: #ffffff; border: none; padding: 7px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    .eye-btn:hover { background: #b91c1c; }
     .rtl { direction: rtl; text-align: right; }
     footer { margin-top: 28px; font-size: 0.85rem; color: #94a3b8; text-align: center; }
   </style>
 </head>
 <body>
   <div class="container">
-    <span class="badge">🇨🇭 Swiss Drive App</span>
+    <span class="badge">🇨🇭 Swiss Drive</span>
     <h1>Support &amp; Privacy Policy</h1>
     <p>Independent Swiss Driving Theory Learning App (DE / FR / IT with Arabic, Farsi &amp; Tigrinya explanations).</p>
 
     <h2 id="support">1. Support &amp; Contact</h2>
     <div class="box">
-      <p>For questions, bug reports, or feedback, please contact us by email:</p>
-      <p><strong>Email:</strong> <a href="mailto:hama-o@outlook.com">hama-o@outlook.com</a></p>
+      <p>For questions, bug reports, or data deletion requests, please contact us by email:</p>
+      <div class="email-row">
+        <strong>Email:</strong>
+        <span id="email-display" class="email-mask">hama-o@••••••••</span>
+        <button id="toggle-email" class="eye-btn" type="button" aria-label="Show email address">
+          <span id="eye-icon">👁️</span>
+          <span id="eye-text">Show Email</span>
+        </button>
+      </div>
       <p>We usually respond within 24–48 hours.</p>
     </div>
 
     <h2 id="privacy">2. Privacy Policy (Datenschutzerklärung)</h2>
-    <p><strong>Last updated:</strong> December 2026</p>
-    <p>Your privacy is fully respected. <strong>Swiss Drive</strong> is designed to work completely offline:</p>
+    <p><strong>Effective date:</strong> 27 December 2026</p>
+    <p><strong>Developer / Data Controller:</strong> [YOUR FULL NAME], Switzerland (contact via the support email above).</p>
+
     <ul>
-      <li><strong>No Personal Data Collected:</strong> We do not collect, store, transmit, or share any personal data, names, emails, location data, or device identifiers.</li>
-      <li><strong>No Tracking or Ads:</strong> The app contains no third-party advertising networks, no analytics SDKs, and no user tracking.</li>
-      <li><strong>Local Storage Only:</strong> Your learning progress, settings (dark mode, language preference, text size), and saved mistakes are stored strictly locally on your own device and can be reset at any time inside the app.</li>
-      <li><strong>No Account Required:</strong> You can use all features without creating an account or signing in.</li>
+      <li><strong>Offline-First &amp; No Personal Data Collected in the App:</strong> The Swiss Drive app works completely offline and does not require an account. Inside the app, we do not collect, transmit, sell, or share personal data, location data, or device identifiers.</li>
+      <li><strong>No Ads &amp; No Tracking:</strong> The app contains no advertising networks, no third-party analytics SDKs, and no user tracking. All app assets and fonts are bundled locally.</li>
+      <li><strong>Data Retention &amp; Deletion:</strong> Your learning progress, saved mistakes, and app settings (language, dark mode, text size) are stored exclusively locally on your device. You can delete them at any time using the in-app Reset button or by uninstalling the app. Optional device backups may be handled by Apple (iCloud) or Google according to your device settings.</li>
+      <li><strong>Support Emails:</strong> If you contact us by email, we receive your email address and message solely to answer your request. Support emails are deleted within 6 months, or earlier immediately upon your request.</li>
+      <li><strong>External Links:</strong> The app contains optional links to official Swiss legal sources (fedlex.admin.ch, ch.ch) and this support page. Opening them takes you to your external web browser under their respective privacy policies.</li>
+      <li><strong>Website Hosting:</strong> This support and privacy page is hosted on GitHub Pages; GitHub may log standard technical server data (such as IP addresses) when you visit this page.</li>
     </ul>
 
     <div class="box rtl">
-      <strong>سياسة الخصوصية (العربية):</strong> يعمل تطبيق «سواقة سويسرا» بالكامل بدون إنترنت، ولا يجمع أو يرسل أي بيانات شخصية أو إعلانات أو تتبّع. يُحفظ تقدمك الدراسي وإعداداتك محلياً على جهازك فقط.
+      <strong>ملخص سياسة الخصوصية (العربية):</strong> يعمل تطبيق «سواقة سويسرا» بالكامل بدون إنترنت ولا يجمع أو يتتبع أي بيانات شخصية أو إعلانات. يُحفظ تقدمك الدراسي وإعداداتك محلياً على جهازك فقط ويمكنك حذفها في أي وقت بزر التصفير أو بحذف التطبيق. في حال مراسلتنا عبر البريد الإلكتروني للدعم، نستخدم رسالتك للرد عليك فقط ونحذفها خلال 6 أشهر أو فوراً بناءً على طلبك.
     </div>
 
     <h2 id="disclaimer">3. Legal Disclaimer &amp; Official Sources</h2>
@@ -54,7 +68,32 @@
       </ul>
     </div>
 
-    <footer>© 2026 Swiss Drive · Independent Educational App</footer>
+    <footer>© 2026 Swiss Drive: عربي فارسی ትግርኛ · Swiss Drive (Independent Educational App)</footer>
   </div>
+
+  <script>
+    const u = "swissdrive.support";
+    const d = ["gmail", "com"].join(".");
+    const display = document.getElementById("email-display");
+    const btn = document.getElementById("toggle-email");
+    const icon = document.getElementById("eye-icon");
+    const txt = document.getElementById("eye-text");
+    let shown = false;
+
+    display.textContent = u + "@••••••••";
+    btn.addEventListener("click", () => {
+      shown = !shown;
+      if (shown) {
+        const addr = u + "@" + d;
+        display.innerHTML = `<a href="mailto:${addr}">${addr}</a>`;
+        icon.textContent = "🙈";
+        txt.textContent = "Hide";
+      } else {
+        display.textContent = u + "@••••••••";
+        icon.textContent = "👁️";
+        txt.textContent = "Show Email";
+      }
+    });
+  </script>
 </body>
 </html>
